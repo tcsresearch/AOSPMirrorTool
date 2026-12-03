@@ -1,9 +1,19 @@
+<img src="https://github.com/tcsresearch/AOSPMirrorTool/blob/main/AOSPMirrorTool_Logo.jpg">
+
 # AOSPMirrorTool
 A BASH-based utility that will enable setup, creation, and maintenence of Android source code for local development.
 
 It is based on instructions from <a href="https://source.android.com" target="new">source.android.com</a>, but also tweaked for added compatibility with Fedora. <br>
 Once properly developed, AOSPMirrorTool will allow easy, automated setup of a local development environment based on those instructions. <br>
 <hr>
+
+<h3>Project Status</h3>
+<p>
+  <!-- SHELLCHECK_COMPLIANCE_START --> <strong>Shellcheck Date Of Compliance:</strong> Pending Execution <!-- SHELLCHECK_COMPLIANCE_END -->
+</p>
+
+<hr>
+
 <h3> Proposed Features - Short Term </h3>
 <ul>
   <li>Install missing packages required for downloading and compiling AOSP, including the Android Repo utility from Google.</li>
