@@ -1,5 +1,8 @@
 #!/bin/env bash
 
+# shellcheck source=/dev/null
+# shellcheck disable=SC2034
+
 ###########################################################################################################################################################
 # Configurations #                                                                                                                                        #
 ###########################################################################################################################################################
@@ -10,6 +13,7 @@ Udev_Mode="0666" # Chmod permissions?
 Udev_Group="adbusers"
 Udev_RulesFile="/etc/udev/rules.d/51-android.rules"
 
+# TODO: Create prompts to fill these / include sanity check to confirm not empty.
 Git_UserName="John Doe"
 Git_Email="user@email.com"
 
@@ -22,7 +26,7 @@ Colors_File="Colors2.conf"
 # Define Our Colors
 # NEW Sep 14, 2026: Added orange color.
 ### TODO: Use external Colors2.conf file.
-
+function DefineColors() {
   black=$(tput setaf 0)
   red=$(tput setaf 1)
   orange=$(tput setaf 166)
@@ -43,6 +47,7 @@ Colors_File="Colors2.conf"
   brightcyan=$(tput setaf 14)
   brightwhite=$(tput setaf 15)
   reset=$(tput sgr0) # Reset to default
+}
 
 ###########################################################################################################################################################
 # Define Functions #                                                                                                                                      #
@@ -144,9 +149,10 @@ echo "$UdevRuleString" | sudo tee "Udev_RulesFile" # New test Oct 2026 for possi
 function ConfigureGit() {
 # 6. Configure git
   echo "Configuring Git..."
+  # TODO: Create prompts to fill these / include sanity check to confirm not empty.
   ### TESTME: Change parameters below to use variables in Configuration section.
-    git config --global user.name "$Git_UserName"
   # git config --global user.name "Your Name"
+    git config --global user.name "$Git_UserName"
   # git config --global user.email "you@example.com"
     git config --global user.email "$Git_Email"
 
@@ -161,6 +167,7 @@ function Display_SetupCompletMsg() {
 # Main Program #                                                                                                                                          #
 ###########################################################################################################################################################
 
+# DefineColors
 ShowConfig
 Pause
 
