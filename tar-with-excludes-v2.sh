@@ -12,7 +12,7 @@
 COLORS_FILE="Colors2.conf"
 EXCLUDE_DIR="AOSP_Source"
 BACKUP_DIR="_Backups"
-BACKUP_FILE="AOSPMirrorTool-OLD.tgz"
+BACKUP_FILE="AOSPMirrorTool-$Today.tgz"
 
 ############################################################################################
 # Define Date Configuration #                                                              #
