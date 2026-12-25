@@ -9,6 +9,7 @@
 # Define File / Folder Configuration #                                                     #
 ############################################################################################
 
+COLORS_FILE="Colors2.conf"
 EXCLUDE_DIR="AOSP_Source"
 BACKUP_DIR="_Backups"
 BACKUP_FILE="AOSPMirrorTool-OLD.tgz"
@@ -55,6 +56,17 @@ function SanityChecker_BackupDir() {
     if [ ! -f "$BACKUP_DIR" ]; then
         echo "WARNING: File '$BACKUP_DIR' does not exist - Creating it..."
         mkdir -p "$BACKUP_DIR"
+}
+
+############################################################################################
+# Sanity Checker - Exclude Dir #                                                           #
+############################################################################################
+
+function SanityChecker_ExcludeDir() {
+# Check if the file exists and is a regular file
+    if [ ! -f "$EXCLUDE_DIR" ]; then
+        echo "WARNING: File '$EXCLUDE_DIR' does not exist - Creating it..."
+        mkdir -p "$EXCLUDE_DIR"
 }
 
 ############################################################################################
