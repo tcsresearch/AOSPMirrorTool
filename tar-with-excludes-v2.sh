@@ -4,6 +4,11 @@
 
 # TODO: Assign today's date to $BACKUP_FILE.
 #       Confirm $EXCLUDE_DIR exists.
+
+############################################################################################
+# Define File / Folder Configuration #                                                     #
+############################################################################################
+
 EXCLUDE_DIR="AOSP_Source"
 BACKUP_DIR="_Backups"
 BACKUP_FILE="AOSPMirrorTool-OLD.tgz"
@@ -21,15 +26,55 @@ BACKUP_FILE="AOSPMirrorTool-OLD.tgz"
 # • @: Literal symbol embedded into the text
 # • %T: Full 24-hour time format shortcut for %H:%M:%S (e.g., 04:46:12
 
-Today=$(date +"%a %b %d %Y @ %I:%M %p")
- 
-export Today
+function SetTodayVar() {
+ Today=$(date +"%a %b %d %Y @ %I:%M %p")
+ export Today
+}
 
 ############################################################################################
-# Main Program #                                                                           #
+# Sanity Checker - Colors File #                                                           #
+############################################################################################
+
+function SanityChecker_ColorsFile() {
+# Check if the file exists and is a regular file
+    if [ -f "$COLORS_FILE" ]; then
+        echo "Sourcing '$COLORS_FILE': [OK]. "
+        source "$COLORS_FILE"
+    else
+        echo "ERROR: File '$COLORS_FILE' does not exist."
+        return 1
+    fi
+}
+
+############################################################################################
+# Sanity Checker - Backup Dir #                                                            #
+############################################################################################
+
+function SanityChecker_BackupDir() {
+# Check if the file exists and is a regular file
+    if [ ! -f "$BACKUP_DIR" ]; then
+        echo "WARNING: File '$BACKUP_DIR' does not exist - Creating it..."
+        mkdir -p "$BACKUP_DIR"
+}
+
+############################################################################################
+# Perform Backup #                                                                         #
 ############################################################################################
 # Run Backup
 # tar --exclude='./folder' --exclude='./upload/folder2' -zcvf /backup/filename.tgz .
 # tar --exclude='$EXCLUDE_DIR'  -zcvf $BACKUP_FILE .
 # Fix SC2016
-tar --exclude="$EXCLUDE_DIR" -zcvf "$BACKUP_FILE" .
+function PerformBackup() {
+ tar --exclude="$EXCLUDE_DIR" -zcvf "$BACKUP_FILE" .
+}
+
+############################################################################################
+# Main Program #                                                                           #
+############################################################################################
+
+SanityChecker_ColorsFile
+SanityChecker_BackupDir
+
+SetTodayVar
+
+PerformBackup
